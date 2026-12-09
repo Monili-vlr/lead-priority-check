@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Lead Priority Check</title>
+<style>
+:root{
+  --bg:#f4f3ef;--card:#fff;--ink:#1b1f24;--muted:#646a72;--line:#e2e0d9;--accent:#1f4e79;--navy:#13304d;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:15px/1.55 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+a{color:var(--accent)}
+.hero{background:var(--navy);color:#fff}
+.hero .in{max-width:1120px;margin:0 auto;padding:34px 22px 30px}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#a9c0d8;margin:0 0 6px}
+h1{font-size:30px;line-height:1.15;margin:0 0 10px;letter-spacing:-.015em}
+.hero .lead{color:#d6e2ee;max-width:700px;margin:0 0 22px;font-size:16px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 24px;padding:0;list-style:none}
+.steps li{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:12px 14px;font-size:14px;color:#e6eef6}
+.steps b{display:block;color:#fff;margin-bottom:2px}
+.hero .row{gap:10px}
+.hero button{background:#fff;color:var(--navy);border-color:#fff;font-weight:600}
+.hero button.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.55);font-weight:500}
+.hero .note{color:#a9c0d8}
+.hero .note a{color:#fff}
+.wrap{max-width:1120px;margin:0 auto;padding:22px 22px 60px}
+h2{font-size:17px;margin:0 0 10px}
+p{margin:0 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:16px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+button{font:inherit;border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:8px;padding:9px 16px;cursor:pointer;min-height:40px}
+button.ghost{background:#fff;color:var(--accent)}
+button:focus-visible{outline:3px solid #8fb3d9;outline-offset:2px}
+.filebtn{position:relative;overflow:hidden;display:inline-block}
+.filebtn input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.small{font-size:13px;color:var(--muted)}
+input[type=number],input[type=date],select{font:inherit;padding:7px 9px;border:1px solid var(--line);border-radius:7px;background:#fff;min-height:38px}
+input[type=number]{width:100px}
+.field{display:flex;flex-direction:column;gap:3px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.stat .n{font-size:28px;font-weight:700;line-height:1.2;color:var(--navy)}
+.stat .l{font-size:13px;color:var(--muted)}
+.callout{border-left:4px solid #b3261e;background:#fdf3f2;padding:13px 16px;border-radius:0 10px 10px 0;margin-bottom:16px}
+.callout.ok{border-color:#2e6b3a;background:#f1f7f2}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);background:#fafaf7;position:sticky;top:0;z-index:1}
+#tbody tr:hover{background:#fafaf7}
+.tablewrap{max-height:640px;overflow:auto;border:1px solid var(--line);border-radius:10px}
+.tag{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.t-urgent{background:#fbe3e0;color:#8c1d14}
+.t-call{background:#fdecd2;color:#7a4300}
+.t-find{background:#efe6f7;color:#5a2d82}
+.t-family{background:#e2ecf7;color:#1f4e79}
+.t-edu{background:#e3f1e5;color:#245a2f}
+.t-passed{background:#e9e9e9;color:#3d3d3d}
+.t-research{background:#f1efe8;color:#5b5a54;border:1px solid var(--line)}
+.score{display:flex;align-items:center;gap:6px;min-width:84px}
+.bar{height:6px;width:46px;background:#eeece6;border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent)}
+.why{color:var(--muted);font-size:12.5px;max-width:330px}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px 20px}
+.legend div{font-size:13.5px;color:#3b4148}
+.legend .tag{margin-bottom:4px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;font-size:13px;cursor:pointer;color:var(--ink);min-height:0}
+.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.maptable td,.maptable th{padding:5px 8px}
+.maptable select{min-width:220px}
+details summary{cursor:pointer;font-weight:600}
+.hidden{display:none !important}
+.note{font-size:13px;color:var(--muted);margin:8px 0 0}
+footer{color:var(--muted);font-size:12.5px;margin-top:28px}
+#gate{position:fixed;inset:0;background:var(--navy);display:flex;align-items:center;justify-content:center;z-index:10;padding:16px}
+#gate .box{background:#fff;border-radius:14px;padding:28px 26px 24px;width:min(380px,100%);box-shadow:0 20px 50px rgba(0,0,0,.25)}
+#gate input{font:inherit;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;margin:12px 0 6px;min-height:44px}
+#gate button{width:100%;margin-top:6px}
+#gate .err{color:#b3261e;font-size:13px;min-height:18px}
+body.locked .hero,body.locked .wrap{display:none}
+@media (max-width:760px){
+  h1{font-size:25px}
+  .hero .in{padding:26px 16px 22px}
+  .wrap{padding:16px 12px 48px}
+  .steps{grid-template-columns:1fr}
+  .hero .row button,.hero .filebtn{width:100%}
+  .hero .filebtn button{width:100%}
+  .card{padding:16px 14px}
+  .stats{grid-template-columns:1fr 1fr}
+  .stat .n{font-size:22px}
+  .chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}
+  .chip{white-space:nowrap}
+  .tablewrap{max-height:none;border:0;overflow:visible}
+  table thead{display:none}
+  #tbody,#tbody tr,#tbody td{display:block;width:100%}
+  #tbody tr{background:#fff;border:1px solid var(--line);border-radius:10px;margin-bottom:10px;padding:8px 12px}
+  #tbody td{border:0;padding:4px 0;display:flex;gap:10px;align-items:flex-start}
+  #tbody td::before{content:attr(data-label);flex:0 0 90px;font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);padding-top:2px}
+  .why{max-width:none}
+  .maptable select{min-width:0;width:100%}
+  .maptable td{display:block;padding:3px 0}
+  .maptable tr{display:block;padding:6px 0;border-bottom:1px solid var(--line)}
+}
+</style>
+</head>
+<body class="locked">
+<div id="gate">
+  <form class="box" id="gateForm">
+    <p class="small" style="margin:0 0 4px">Prototype for Deed Geeks</p>
+    <h2 style="font-size:20px">Lead Priority Check</h2>
+    <p class="small">Enter the password to open it.</p>
+    <input id="gatePw" type="password" autocomplete="off" aria-label="Password" autofocus>
+    <div class="err" id="gateErr"></div>
+    <button type="submit">Open</button>
+  </form>
+</div>
+
+<header class="hero"><div class="in">
+  <p class="eyebrow">Prototype for Deed Geeks</p>
+  <h1>Lead Priority Check</h1>
+  <p class="lead">Who to research first, who to call today, and who goes into the calm education track. Everything runs inside this browser tab. Your list is never uploaded anywhere.</p>
+  <ol class="steps">
+    <li><b>1. Load a list</b>See the example, or load your own lead list as a CSV.</li>
+    <li><b>2. Each lead gets scored</b>Severity, complexity and reach, plus any sale or court date.</li>
+    <li><b>3. It tells you what to do</b>Research order, urgent calls, and which track each owner goes into.</li>
+  </ol>
+  <div class="row">
+    <button id="sampleBtn">See an example</button>
+    <span class="filebtn"><button class="ghost" id="fileBtn">Load your own list (CSV)</button><input id="file" type="file" accept=".csv,text/csv"></span>
+    <button class="ghost hidden" id="clearBtn">Close</button>
+  </div>
+  <p class="note">The example uses 2,240 made-up properties, about the size of your research queue. To use your own list, export it from GoHighLevel or a spreadsheet as CSV. <a href="#" id="templateBtn">Download a CSV template</a> to see the columns it reads. This is a prototype to show how the work could be done, so it may still have small bugs.</p>
+  <p class="note" id="loadInfo"></p>
+</div></header>
+
+<div class="wrap">
+
+<div class="card hidden" id="mapCard">
+  <div class="row" style="justify-content:space-between">
+    <h2 style="margin:0">Your columns</h2>
+    <button class="ghost" id="mapToggle">Hide</button>
+  </div>
+  <div id="mapInner">
+    <p class="small" style="margin-top:10px">Matched automatically. Change one only if it picked the wrong column. Missing fields are left out of the score.</p>
+    <table class="maptable"><tbody id="mapBody"></tbody></table>
+    <p class="note" id="mapNote"></p>
+  </div>
+</div>
+
+<div class="card hidden" id="setCard">
+  <h2>Settings</h2>
+  <div class="row">
+    <div class="field"><label class="small" for="speed">Properties researched per week</label><input id="speed" type="number" min="1" value="65"></div>
+    <div class="field"><label class="small" for="window">Urgent if the date is within (days)</label><input id="window" type="number" min="1" value="60"></div>
+    <div class="field"><label class="small" for="today">Today</label><input id="today" type="date"></div>
+  </div>
+</div>
+
+<div id="results" class="hidden">
+  <div class="stats" id="stats"></div>
+  <div id="deadlineBox"></div>
+
+  <div class="card">
+    <div class="row" style="justify-content:space-between;margin-bottom:10px">
+      <h2 style="margin:0">Sorted list</h2>
+      <button class="ghost" id="exportBtn">Download sorted CSV</button>
+    </div>
+    <div class="chips" id="chips"></div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>#</th><th>Property</th><th>Track</th><th>Date</th><th>Severity</th><th>Complexity</th><th>Reach</th><th>Why</th></tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <p class="note" id="tableNote"></p>
+  </div>
+</div>
+
+<div class="card">
+  <h2>The tracks</h2>
+  <div class="legend" id="legend"></div>
+  <details style="margin-top:16px">
+    <summary>How the three scores are calculated</summary>
+    <div class="small" style="margin-top:8px">
+      <p><b>Severity</b> (how bad and how soon): a sale or court date within 30 days adds 45, within 60 adds 35, within 120 adds 20, within a year adds 8. Taxes owed add 5 to 25 ($50K or more is the top). Problem type C adds 10, A and D add 5. Vacant adds 10. Probate not opened adds 5.</p>
+      <p><b>Complexity</b> (how hard to get everyone on the same page): 2 to 3 heirs adds 20, 4 to 6 adds 40, 7 or more adds 60. Heirs out of state adds 20. Probate not opened adds 10. Problem type B adds 10.</p>
+      <p><b>Reach</b> (can we actually contact them): a valid phone adds 60, a mailing address adds 40.</p>
+      <p>These weights are a starting point. They should be tuned on your own results after a few weeks.</p>
+    </div>
+  </details>
+</div>
+
+<footer>Prototype for Deed Geeks. Built by Valerio. No data leaves this page.</footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+var FIELDS = [
+  {key:"address", label:"Property address", alias:["property address","address","address1","street","site address","situs address","property"]},
+  {key:"county", label:"County", alias:["county"]},
+  {key:"owner", label:"Owner name", alias:["owner name","owner","name","full name","contact name"]},
+  {key:"priority", label:"Priority (P1 to P6)", alias:["priority","p","tier","priority level"]},
+  {key:"researched", label:"Researched (yes/no)", alias:["researched","research done","research status","endorsed"]},
+  {key:"deadline", label:"Sale or court date", alias:["deadline","deadline date","sale date","tax sale date","auction date","court date","hearing date"]},
+  {key:"deadline_type", label:"Date type", alias:["deadline type","date type","sale type","event"]},
+  {key:"taxes", label:"Taxes owed ($)", alias:["taxes owed","taxes","delinquent amount","amount due","tax due","total due"]},
+  {key:"vacant", label:"Vacant (yes/no)", alias:["vacant","is vacant","vacancy"]},
+  {key:"problem", label:"Problem type (A to D)", alias:["problem type","problem","issue type","issue","type"]},
+  {key:"heirs", label:"Number of heirs", alias:["number of heirs","heirs","heir count","heirs count","num heirs"]},
+  {key:"out_of_state", label:"Heirs out of state (yes/no)", alias:["heirs out of state","out of state"]},
+  {key:"probate", label:"Probate opened (yes/no)", alias:["probate opened","probate","probate status"]},
+  {key:"phone", label:"Phone", alias:["phone","phone 1","phone1","mobile","cell","phone number","best phone"]},
+  {key:"mailing", label:"Mailing address", alias:["mailing address","mail address","owner address","mailing"]}
+];
+
+var TRACKS = {
+  urgent:   {name:"Urgent: call today", cls:"t-urgent", order:1, text:"Sale or court date inside the urgent window. A person calls today, texts are short and direct, and a letter follows."},
+  call:     {name:"Call this week", cls:"t-call", order:2, text:"High severity and reachable. Goes to a relationship manager this week, a person calls first."},
+  find:     {name:"Find contact first", cls:"t-find", order:3, text:"High severity, but no usable phone or mailing address. Skip trace again and send a letter."},
+  family:   {name:"Family call", cls:"t-family", order:4, text:"Not urgent, but many heirs or heirs out of state. Offer one call with all the heirs together."},
+  edu:      {name:"Education track", cls:"t-edu", order:5, text:"Early stage. Calm education: a letter first, texts once they have opted in, then monthly."},
+  passed:   {name:"Date passed", cls:"t-passed", order:6, text:"The sale or court date is in the past. Check the case status before any contact."},
+  research: {name:"Waiting for research", cls:"t-research", order:7, text:"Not researched yet. The queue is ordered by date first, then P1 to P6, then severity."}
+};
+
+var state = {headers:[], rows:[], map:{}, results:[], filter:"all", source:""};
+
+/* ---------- helpers ---------- */
+function $(id){return document.getElementById(id);}
+function norm(h){return String(h||"").toLowerCase().replace(/[_\-.]+/g," ").replace(/\s+/g," ").trim();}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];});}
+function fmtDate(d){return d.toISOString().slice(0,10);}
+function money(n){return "$"+Math.round(n).toLocaleString("en-US");}
+var DAY = 86400000;
+
+function parseCSV(text){
+  text = text.replace(/^﻿/,"");
+  var first = text.split("\n")[0];
+  var sep = (first.split(";").length > first.split(",").length) ? ";" : ",";
+  var rows=[], row=[], field="", i=0, q=false, c;
+  while(i<text.length){
+    c=text[i];
+    if(q){
+      if(c==='"'){ if(text[i+1]==='"'){field+='"';i+=2;continue;} q=false; i++; continue; }
+      field+=c; i++; continue;
+    }
+    if(c==='"'){q=true;i++;continue;}
+    if(c===sep){row.push(field);field="";i++;continue;}
+    if(c==='\r'){i++;continue;}
+    if(c==='\n'){row.push(field);rows.push(row);row=[];field="";i++;continue;}
+    field+=c;i++;
+  }
+  if(field!==""||row.length){row.push(field);rows.push(row);}
+  return rows.filter(function(r){return r.some(function(x){return String(x).trim()!=="";});});
+}
+
+function toBool(v){
+  var s=String(v==null?"":v).trim().toLowerCase();
+  if(!s) return null;
+  if(/^(y|yes|true|1|x|vacant|opened|open|filed|done|researched|endorsed)$/.test(s)) return true;
+  if(/^(n|no|false|0|not|none|not opened|not filed|closed no|pending|waiting|occupied)$/.test(s)) return false;
+  return null;
+}
+function toNum(v){
+  var s=String(v==null?"":v).replace(/[^0-9.\-]/g,"");
+  if(!s) return null;
+  var n=parseFloat(s); return isNaN(n)?null:n;
+}
+function toDate(v){
+  var s=String(v==null?"":v).trim(); if(!s) return null;
+  var m;
+  if((m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/))) return new Date(Date.UTC(+m[1],+m[2]-1,+m[3]));
+  if((m=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})/))){var y=+m[3]; if(y<100) y+=2000; return new Date(Date.UTC(y,+m[1]-1,+m[2]));}
+  return null;
+}
+function toPriority(v){
+  var m=String(v==null?"":v).match(/(\d+)/);
+  return m?parseInt(m[1],10):null;
+}
+function toProblems(v){
+  var s=String(v==null?"":v).toUpperCase(), out=[];
+  ["A","B","C","D"].forEach(function(l){ if(new RegExp("(^|[^A-Z])"+l+"([^A-Z]|$)").test(s)||s===l) out.push(l); });
+  if(!out.length && /^[ABCD]{1,4}$/.test(s.replace(/\s/g,""))) s.replace(/\s/g,"").split("").forEach(function(l){ if(out.indexOf(l)<0) out.push(l); });
+  return out;
+}
+function validPhone(v){ return String(v==null?"":v).replace(/\D/g,"").length>=10; }
+
+/* ---------- column matching ---------- */
+function autoMap(headers){
+  var map={}, used={};
+  var nh=headers.map(norm);
+  FIELDS.forEach(function(f){
+    for(var a=0;a<f.alias.length;a++){
+      var idx=nh.indexOf(f.alias[a]);
+      if(idx>=0 && !used[idx]){map[f.key]=idx;used[idx]=true;return;}
+    }
+    map[f.key]=-1;
+  });
+  return map;
+}
+
+function renderMap(){
+  var body=$("mapBody"), html="";
+  FIELDS.forEach(function(f){
+    html+='<tr><td>'+esc(f.label)+'</td><td><select data-key="'+f.key+'"><option value="-1">(not in this file)</option>';
+    state.headers.forEach(function(h,i){ html+='<option value="'+i+'"'+(state.map[f.key]===i?' selected':'')+'>'+esc(h)+'</option>'; });
+    html+='</select></td></tr>';
+  });
+  body.innerHTML=html;
+  Array.prototype.forEach.call(body.querySelectorAll("select"),function(s){
+    s.addEventListener("change",function(){ state.map[s.getAttribute("data-key")]=parseInt(s.value,10); compute(); });
+  });
+  var missing=FIELDS.filter(function(f){return state.map[f.key]<0;}).map(function(f){return f.label;});
+  $("mapNote").textContent = missing.length ? "Not found: "+missing.join(", ")+"." : "All fields found.";
+  if(state.map.researched<0){
+    $("mapNote").textContent += " No research column: a lead counts as researched when it already has heirs or a phone.";
+  }
+}
+
+/* ---------- scoring ---------- */
+function get(row,key){ var i=state.map[key]; return (i==null||i<0)?"":row[i]; }
+
+function scoreRow(row, idx, today, windowDays){
+  var why=[];
+  var deadline=toDate(get(row,"deadline"));
+  var days = deadline ? Math.round((deadline-today)/DAY) : null;
+  var dtype = String(get(row,"deadline_type")||"").trim() || "Date";
+  var taxes=toNum(get(row,"taxes"));
+  var vacant=toBool(get(row,"vacant"));
+  var probs=toProblems(get(row,"problem"));
+  var heirs=toNum(get(row,"heirs"));
+  var oos=toBool(get(row,"out_of_state"));
+  var probate=toBool(get(row,"probate"));
+  var phoneRaw=get(row,"phone");
+  var phoneOk=validPhone(phoneRaw);
+  var mailing=String(get(row,"mailing")||"").trim();
+  var address=String(get(row,"address")||"").trim();
+  var prio=toPriority(get(row,"priority"));
+
+  var researched;
+  if(state.map.researched>=0){ researched = toBool(get(row,"researched"))===true; }
+  else { researched = (heirs!=null) || !!String(phoneRaw||"").trim(); }
+
+  /* severity */
+  var sev=0;
+  if(days!=null && days>=0){
+    if(days<=30){sev+=45;} else if(days<=60){sev+=35;} else if(days<=120){sev+=20;} else if(days<=365){sev+=8;}
+    if(days<=365) why.push(dtype+" in "+days+" days");
+  }
+  if(taxes!=null && taxes>0){
+    var t = taxes>=50000?25 : taxes>=25000?18 : taxes>=10000?10 : 5;
+    sev+=t; why.push(money(taxes)+" in taxes");
+  }
+  if(probs.indexOf("C")>=0){sev+=10;}
+  if(probs.indexOf("A")>=0){sev+=5;}
+  if(probs.indexOf("D")>=0){sev+=5;}
+  if(probs.length) why.push("type "+probs.join(""));
+  if(vacant===true){sev+=10; why.push("vacant");}
+  if(probate===false){sev+=5;}
+  sev=Math.min(100,sev);
+
+  /* complexity */
+  var cx=0;
+  if(heirs!=null){
+    if(heirs>=7){cx+=60;} else if(heirs>=4){cx+=40;} else if(heirs>=2){cx+=20;}
+    if(heirs>=2) why.push(heirs+" heirs");
+  }
+  if(oos===true){cx+=20; why.push("heirs out of state");}
+  if(probate===false){cx+=10; why.push("probate not opened");}
+  if(probs.indexOf("B")>=0){cx+=10;}
+  cx=Math.min(100,cx);
+
+  /* reach */
+  var reach=0;
+  if(phoneOk){reach+=60;} else if(researched){why.push("no valid phone");}
+  if(mailing){reach+=40;}
+  reach=Math.min(100,reach);
+
+  /* track */
+  var track;
+  if(!researched) track="research";
+  else if(days!=null && days<0) track="passed";
+  else if(days!=null && days<=windowDays) track="urgent";
+  else if(sev>=50 && reach>=60) track="call";
+  else if(sev>=50) track="find";
+  else if(cx>=50) track="family";
+  else track="edu";
+
+  return {idx:idx,row:row,address:address,county:String(get(row,"county")||"").trim(),owner:String(get(row,"owner")||"").trim(),
+    prio:prio,researched:researched,deadline:deadline,days:days,dtype:dtype,sev:sev,cx:cx,reach:reach,track:track,why:why};
+}
+
+function compute(){
+  if(!state.rows.length) return;
+  var speed=Math.max(1,parseInt($("speed").value,10)||65);
+  var windowDays=Math.max(1,parseInt($("window").value,10)||60);
+  var today=toDate($("today").value)||toDate(fmtDate(new Date()));
+
+  var res=state.rows.map(function(r,i){return scoreRow(r,i,today,windowDays);});
+
+  /* research queue order: date inside window first (soonest first), then priority, then severity */
+  function queueKey(a,b){
+    var ad = (a.days!=null && a.days>=0 && a.days<=windowDays), bd=(b.days!=null && b.days>=0 && b.days<=windowDays);
+    if(ad!==bd) return ad?-1:1;
+    if(ad&&bd) return a.days-b.days;
+    var ap=a.prio==null?99:a.prio, bp=b.prio==null?99:b.prio;
+    if(ap!==bp) return ap-bp;
+    if(b.sev!==a.sev) return b.sev-a.sev;
+    return a.idx-b.idx;
+  }
+  function mainKey(a,b){
+    var ta=TRACKS[a.track].order, tb=TRACKS[b.track].order;
+    if(ta!==tb) return ta-tb;
+    if(a.track==="research") return queueKey(a,b);
+    if(a.track==="urgent") return a.days-b.days;
+    if(a.track==="passed") return b.days-a.days;
+    if(b.sev!==a.sev) return b.sev-a.sev;
+    if(b.cx!==a.cx) return b.cx-a.cx;
+    return a.idx-b.idx;
+  }
+  res.sort(mainKey);
+  res.forEach(function(r,i){r.rank=i+1;});
+  state.results=res;
+
+  /* deadline simulation on the research queue */
+  var queue=res.filter(function(r){return r.track==="research";});
+  var prioOrder=queue.slice().sort(function(a,b){
+    var ap=a.prio==null?99:a.prio, bp=b.prio==null?99:b.prio;
+    if(ap!==bp) return ap-bp; return a.idx-b.idx;
+  });
+  var newOrder=queue.slice().sort(queueKey);
+  function lateCount(order){
+    var late=0;
+    order.forEach(function(r,i){
+      if(r.days==null || r.days<0) return;
+      var readyDay=(Math.floor(i/speed)+1)*7 + 7; /* research done by end of its week, plus one week to reach the owner */
+      if(readyDay>r.days) late++;
+    });
+    return late;
+  }
+  var withDate=queue.filter(function(r){return r.days!=null && r.days>=0;}).length;
+  var lateP=lateCount(prioOrder), lateNew=lateCount(newOrder);
+
+  renderStats(res,queue,speed,windowDays,withDate,lateP,lateNew);
+  renderChips(res);
+  renderTable();
+  renderLegend();
+  $("results").classList.remove("hidden");
+  $("setCard").classList.remove("hidden");
+}
+
+/* ---------- rendering ---------- */
+function renderStats(res,queue,speed,windowDays,withDate,lateP,lateNew){
+  var counts={}; Object.keys(TRACKS).forEach(function(k){counts[k]=0;});
+  res.forEach(function(r){counts[r.track]++;});
+  var weeks=queue.length/speed;
+  var weeksTxt = weeks<1 ? "under 1 week" : (Math.round(weeks*10)/10)+" weeks";
+  var monthsTxt = weeks>=8 ? " (about "+Math.round(weeks/4.33)+" months)" : "";
+  var html="";
+  html+=stat(res.length.toLocaleString("en-US"),"leads loaded");
+  html+=stat(queue.length.toLocaleString("en-US"),"waiting for research");
+  html+=stat(weeksTxt,"to clear the research queue at "+speed+" a week"+monthsTxt);
+  html+=stat(counts.urgent,"urgent calls (date within "+windowDays+" days)");
+  html+=stat(counts.call,"high severity, ready to call");
+  $("stats").innerHTML=html;
+
+  var box="";
+  if(queue.length && withDate){
+    var cls = lateP>lateNew ? "callout" : "callout ok";
+    box+='<div class="'+cls+'"><b>Dates in the research queue.</b> '+withDate+' leads waiting for research have a sale or court date coming up. ';
+    box+='Researched in P1 to P6 order at '+speed+' a week, <b>'+lateP+'</b> of them would be ready less than a week before their date, or after it. ';
+    box+='With the date moved to the front of the queue: <b>'+lateNew+'</b>.';
+    if(lateNew>0) box+=' The rest only gets better if research gets faster.';
+    box+='</div>';
+  }
+  $("deadlineBox").innerHTML=box;
+}
+function stat(n,l){return '<div class="stat"><div class="n">'+esc(n)+'</div><div class="l">'+esc(l)+'</div></div>';}
+
+function renderChips(res){
+  var counts={all:res.length}; Object.keys(TRACKS).forEach(function(k){counts[k]=0;});
+  res.forEach(function(r){counts[r.track]++;});
+  var keys=["all"].concat(Object.keys(TRACKS).sort(function(a,b){return TRACKS[a].order-TRACKS[b].order;}));
+  var html="";
+  keys.forEach(function(k){
+    if(k!=="all" && !counts[k]) return;
+    var name = k==="all"?"All":TRACKS[k].name;
+    html+='<button class="chip'+(state.filter===k?' on':'')+'" data-k="'+k+'">'+esc(name)+' ('+counts[k]+')</button>';
+  });
+  $("chips").innerHTML=html;
+  Array.prototype.forEach.call($("chips").querySelectorAll(".chip"),function(b){
+    b.addEventListener("click",function(){state.filter=b.getAttribute("data-k");renderChips(state.results);renderTable();});
+  });
+}
+
+function bar(v){return '<div class="score"><div class="bar"><i style="width:'+v+'%"></i></div>'+v+'</div>';}
+
+function renderTable(){
+  var rows=state.results.filter(function(r){return state.filter==="all"||r.track===state.filter;});
+  var LIMIT=600, html="";
+  rows.slice(0,LIMIT).forEach(function(r){
+    var t=TRACKS[r.track];
+    var prop = esc(r.address||"(no address)") + (r.county?'<div class="small">'+esc(r.county)+' County'+(r.prio!=null?' · P'+r.prio:'')+'</div>':(r.prio!=null?'<div class="small">P'+r.prio+'</div>':''));
+    var date = r.deadline ? esc(fmtDate(r.deadline))+'<div class="small">'+(r.days<0?Math.abs(r.days)+' days ago':'in '+r.days+' days')+'</div>' : '<span class="small">none</span>';
+    var scores = r.researched ? [bar(r.sev),bar(r.cx),bar(r.reach)] : [bar(r.sev),'<span class="small">after research</span>','<span class="small">after research</span>'];
+    html+='<tr><td data-label="Rank">'+r.rank+'</td><td data-label="Property"><div>'+prop+'</div></td><td data-label="Track"><span class="tag '+t.cls+'">'+esc(t.name)+'</span></td><td data-label="Date"><div>'+date+'</div></td><td data-label="Severity">'+scores[0]+'</td><td data-label="Complexity">'+scores[1]+'</td><td data-label="Reach">'+scores[2]+'</td><td data-label="Why" class="why">'+esc(r.why.join(", "))+'</td></tr>';
+  });
+  $("tbody").innerHTML=html || '<tr><td colspan="8" class="small">No leads in this track.</td></tr>';
+  $("tableNote").textContent = rows.length>LIMIT ? "Showing the first "+LIMIT+" of "+rows.length+". The download has all of them." : "";
+}
+
+function renderLegend(){
+  var html="";
+  Object.keys(TRACKS).sort(function(a,b){return TRACKS[a].order-TRACKS[b].order;}).forEach(function(k){
+    html+='<div><span class="tag '+TRACKS[k].cls+'">'+esc(TRACKS[k].name)+'</span><br>'+esc(TRACKS[k].text)+'</div>';
+  });
+  $("legend").innerHTML=html;
+}
+
+/* ---------- export ---------- */
+function csvCell(v){var s=String(v==null?"":v); return /[",\n\r]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;}
+function exportCSV(){
+  var head=["rank","track","severity","complexity","reach","days_to_date","why"].concat(state.headers);
+  var lines=[head.map(csvCell).join(",")];
+  state.results.forEach(function(r){
+    var base=[r.rank,TRACKS[r.track].name,r.sev,r.researched?r.cx:"",r.researched?r.reach:"",r.days==null?"":r.days,r.why.join("; ")];
+    var orig=state.headers.map(function(_,i){return r.row[i];});
+    lines.push(base.concat(orig).map(csvCell).join(","));
+  });
+  download("lead-priority-sorted.csv", lines.join("\r\n"));
+}
+function download(name,text){
+  var blob=new Blob(["﻿"+text],{type:"text/csv;charset=utf-8"});
+  var a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=name;
+  document.body.appendChild(a); a.click(); setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);
+}
+
+/* ---------- loading ---------- */
+function load(headers,rows,source,isSample){
+  state.headers=headers; state.rows=rows.map(function(r){ while(r.length<headers.length) r.push(""); return r; });
+  state.map=autoMap(headers); state.filter="all"; state.source=source; state.isSample=!!isSample;
+  $("loadInfo").textContent = source+": "+rows.length.toLocaleString("en-US")+" leads.";
+  renderMap();
+  $("mapCard").classList.toggle("hidden", !!isSample);
+  $("mapInner").classList.remove("hidden"); $("mapToggle").textContent="Hide";
+  $("clearBtn").classList.toggle("hidden", !!isSample);
+  $("sampleBtn").textContent = isSample ? "Hide the example" : "See an example";
+  compute();
+}
+function clearAll(){
+  state.headers=[]; state.rows=[]; state.results=[]; state.map={}; state.isSample=false;
+  ["mapCard","setCard","results","clearBtn"].forEach(function(id){$(id).classList.add("hidden");});
+  $("loadInfo").textContent=""; $("sampleBtn").textContent="See an example";
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+$("clearBtn").addEventListener("click",clearAll);
+$("mapToggle").addEventListener("click",function(){
+  var hid=$("mapInner").classList.toggle("hidden");
+  $("mapToggle").textContent = hid ? "Show" : "Hide";
+});
+
+$("file").addEventListener("change",function(e){
+  var f=e.target.files[0]; if(!f) return;
+  var reader=new FileReader();
+  reader.onload=function(){
+    var data=parseCSV(String(reader.result));
+    if(data.length<2){ $("loadInfo").textContent="That file has no rows I can read. It needs a header row and at least one lead."; return; }
+    load(data[0].map(function(h){return String(h).trim();}), data.slice(1), f.name, false);
+  };
+  reader.readAsText(f);
+  e.target.value="";
+});
+
+/* sample data: fictional, generated with a fixed seed */
+function sample(){
+  var seed=7; function rnd(){seed=(seed*16807)%2147483647; return (seed-1)/2147483646;}
+  function pick(a){return a[Math.floor(rnd()*a.length)];}
+  var counties=["Harris","Dallas","Tarrant","Bexar","Travis","Collin","Hidalgo","El Paso","Fort Bend","Denton","Montgomery","Williamson"];
+  var streets=["Oak","Elm","Pecan","Mesquite","Cedar","Live Oak","Magnolia","Bluebonnet","Post Oak","Willow"];
+  var types=["Tax sale","Sheriff sale","Constable sale","Court date"];
+  var probs=["A","B","C","D","AC","BC","AB","CD","ABC"];
+  var today=toDate($("today").value)||toDate(fmtDate(new Date()));
+  var headers=["Property Address","County","Owner Name","Priority","Researched","Sale Date","Date Type","Taxes Owed","Vacant","Problem Type","Number of Heirs","Heirs Out of State","Probate Opened","Phone","Mailing Address"];
+  var rows=[];
+  /* sized like the queue in the brief: about 2,180 waiting for research, about 60 researched */
+  for(var i=1;i<=2240;i++){
+    var researched = i>2180;
+    var hasDate = rnd()<0.3;
+    var d = hasDate ? new Date(today.getTime()+Math.round(-15+rnd()*320)*DAY) : null;
+    var row=[
+      (100+Math.floor(rnd()*8900))+" "+pick(streets)+" St (sample)",
+      pick(counties),
+      "Sample Owner "+String(i).padStart(4,"0"),
+      "P"+(1+Math.floor(rnd()*6)),
+      researched?"yes":"no",
+      d?fmtDate(d):"",
+      d?pick(types):"",
+      String(10000+Math.round(rnd()*70000/100)*100),
+      rnd()<0.4?"yes":"no",
+      pick(probs),
+      researched?String(1+Math.floor(rnd()*rnd()*9)):"",
+      researched?(rnd()<0.35?"yes":"no"):"",
+      researched?(rnd()<0.3?"yes":"no"):"",
+      researched&&rnd()<0.75?"(555) 01"+String(Math.floor(rnd()*10))+"-"+String(1000+Math.floor(rnd()*8999)):"",
+      researched&&rnd()<0.8?"PO Box "+(100+Math.floor(rnd()*900))+", Sample City TX":""
+    ];
+    rows.push(row);
+  }
+  return {headers:headers,rows:rows};
+}
+
+$("sampleBtn").addEventListener("click",function(){
+  if(state.isSample){ clearAll(); return; }
+  var s=sample(); load(s.headers,s.rows,"Example (made-up data)",true);
+  $("mapCard").parentNode.scrollIntoView({behavior:"smooth"});
+});
+
+$("templateBtn").addEventListener("click",function(e){
+  e.preventDefault();
+  var lines=[
+    "Property Address,County,Owner Name,Priority,Researched,Sale Date,Date Type,Taxes Owed,Vacant,Problem Type,Number of Heirs,Heirs Out of State,Probate Opened,Phone,Mailing Address",
+    "123 Example St,Harris,Example Owner,P2,yes,2027-01-15,Tax sale,24500,yes,AC,4,yes,no,(555) 010-1234,\"PO Box 1, Example TX\"",
+    "456 Example Ave,Bexar,Example Owner 2,P5,no,,,12800,no,D,,,,,"
+  ];
+  download("lead-list-template.csv", lines.join("\r\n"));
+});
+
+["speed","window","today"].forEach(function(id){ $(id).addEventListener("change",compute); $(id).addEventListener("input",compute); });
+$("exportBtn").addEventListener("click",exportCSV);
+$("today").value=fmtDate(new Date());
+renderLegend();
+
+/* password screen */
+var PW_HASH="5755cff1ddd77cb03f80abbc5b3b3ac2b94e23bc780128ac7332d4c65cf7e32e";
+function unlock(){ document.body.classList.remove("locked"); var g=$("gate"); if(g) g.remove(); }
+function sha256js(ascii){
+  function rr(v,a){return (v>>>a)|(v<<(32-a));}
+  var mp=Math.pow, maxWord=mp(2,32), result="", words=[], bitLen=ascii.length*8, hash=[], k=[], pc=0, isC={}, i, j;
+  for(var c=2;pc<64;c++){ if(!isC[c]){ for(i=0;i<313;i+=c) isC[i]=c; hash[pc]=(mp(c,.5)*maxWord)|0; k[pc++]=(mp(c,1/3)*maxWord)|0; } }
+  hash=hash.slice(0,8);
+  ascii+="\x80"; while(ascii.length%64-56) ascii+="\x00";
+  for(i=0;i<ascii.length;i++){ j=ascii.charCodeAt(i); words[i>>2]|=j<<((3-i)%4)*8; }
+  words[words.length]=((bitLen/maxWord)|0); words[words.length]=bitLen;
+  for(j=0;j<words.length;){
+    var w=words.slice(j,j+=16), oh=hash; hash=hash.slice(0,8);
+    for(i=0;i<64;i++){
+      var w15=w[i-15], w2=w[i-2], a=hash[0], e=hash[4];
+      var t1=hash[7]+(rr(e,6)^rr(e,11)^rr(e,25))+((e&hash[5])^((~e)&hash[6]))+k[i]+
+        (w[i]=(i<16)?w[i]:(w[i-16]+(rr(w15,7)^rr(w15,18)^(w15>>>3))+w[i-7]+(rr(w2,17)^rr(w2,19)^(w2>>>10)))|0);
+      var t2=(rr(a,2)^rr(a,13)^rr(a,22))+((a&hash[1])^(a&hash[2])^(hash[1]&hash[2]));
+      hash=[(t1+t2)|0].concat(hash); hash[4]=(hash[4]+t1)|0;
+    }
+    for(i=0;i<8;i++) hash[i]=(hash[i]+oh[i])|0;
+  }
+  for(i=0;i<8;i++) for(j=3;j+1;j--){ var b=(hash[i]>>(j*8))&255; result+=((b<16)?0:"")+b.toString(16); }
+  return result;
+}
+function sha256(s){
+  if(!(window.crypto&&crypto.subtle)) return Promise.resolve(sha256js(unescape(encodeURIComponent(s))));
+  return crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)).then(function(buf){
+    return Array.prototype.map.call(new Uint8Array(buf),function(b){return ("0"+b.toString(16)).slice(-2);}).join("");
+  });
+}
+try{ if(sessionStorage.getItem("lpc-ok")==="1") unlock(); }catch(e){}
+$("gateForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  sha256($("gatePw").value.trim()).then(function(h){
+    if(h===PW_HASH){ try{sessionStorage.setItem("lpc-ok","1");}catch(e){} unlock(); }
+    else { $("gateErr").textContent="Wrong password."; $("gatePw").select(); }
+  });
+});
+
+})();
+</script>
+</body>
+</html>
